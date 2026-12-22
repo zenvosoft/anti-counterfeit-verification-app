@@ -1,0 +1,3 @@
+{{define "content"}}
+<section class="card"><h1>{{.D.Title}}</h1><form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror .D.F}}<div class="form-grid">{{choose .D.F "product_id" "Product" .D.Opt.product "required"}}{{input .D.F "number" "Batch number" "text" "required" "maxlength=40"}}{{input .D.F "best" "Best before (optional)" "date"}}</div><div class="actions"><button type="submit">Save</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form></section>
+{{end}}

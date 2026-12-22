@@ -1,0 +1,14 @@
+{{define "content"}}
+{{if .D.Limited}}<section class="card answer warn" role="alert"><h1>Please wait</h1><p class="advice">{{.D.Limited}}</p><p>We limit the number of checks so that nobody can find codes by trying. Phones that share one connection share this limit.</p></section>{{end}}
+{{with .D.Answer}}<section class="card answer {{.Kind}}" role="status"><h1>{{.Headline}}</h1><p class="advice lines">{{.Advice}}</p>
+{{if .Reason}}<p>Reason: {{.Reason}}</p>{{end}}
+{{if .Known}}<dl class="facts"><dt>Product</dt><dd>{{.Product.Name}}{{if .Product.Brand}}, {{.Product.Brand}}{{end}}</dd><dt>Batch</dt><dd>{{.Batch.Number}}</dd>{{if not .Batch.Best.IsZero}}<dt>Best before</dt><dd>{{date .Batch.Best}}{{if .Expired}} {{badge "bad" "This date has passed"}}{{end}}</dd>{{end}}<dt>Checks before</dt><dd>{{.Before}}{{if .Before}}, by {{.Others}} other visitor(s), the first on {{date .FirstAt}}{{end}}</dd></dl>
+{{if .Product.About}}<p class="lines">{{.Product.About}}</p>{{end}}{{if .Product.Features}}<div class="compare"><strong>Compare with your product</strong><p class="lines">{{.Product.Features}}</p></div>{{end}}
+<p class="hint">We can only see the code. A copied code gets the same answer until it is checked unusually often.</p>{{else if not .Formed}}<p>A mistyped character is the most likely reason.</p>{{end}}
+{{if .Staff}}<p class="hint">You are signed in: this check was not counted.</p>{{end}}
+<form method="post" action="/report">{{csrf $}}<input type="hidden" name="start" value="1"><input type="hidden" name="code" value="{{$.D.F.Get "code"}}"><input type="hidden" name="country" value="{{$.D.F.Get "country"}}"><button{{if eq .Kind "good"}} class="ghost"{{end}} type="submit">Something is wrong: report this product</button></form>
+{{if .Contact}}<p class="lines">{{.Contact}}</p>{{end}}</section>{{end}}
+<section class="card asker"><h1>{{if .D.Answer}}Check another code{{else}}Check a product{{end}}</h1><form method="post" action="/check">{{csrf $}}{{formerror .D.F}}
+<div class="field"><label for="code">Code from the label</label><input id="code" name="code" value="{{if not .D.Answer}}{{.D.F.Get "code"}}{{end}}" required maxlength="100" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+{{if .D.Countries}}{{choose .D.F "country" "Where did you buy it? (optional)" .D.Countries}}{{end}}<button class="big" type="submit">Check</button></form>{{if .D.Privacy}}<p class="hint lines">{{.D.Privacy}}</p>{{end}}</section>
+{{end}}

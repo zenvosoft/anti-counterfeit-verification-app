@@ -1,0 +1,12 @@
+{{define "content"}}{{$c := .D}}
+<div class="page-head"><h1>Case {{$c.ID}}: {{$c.KindText}} {{if $c.Open}}{{badge "warn" "Open"}}{{else}}{{badge "muted" $c.VerdictText}}{{end}}</h1></div>
+<section class="card"><dl class="facts"><dt>Opened</dt><dd>{{datetime $c.CreatedAt}}</dd>{{if $c.Text}}<dt>What</dt><dd class="lines">{{$c.Text}}</dd>{{end}}
+{{if $c.BatchID}}<dt>Product</dt><dd>{{$c.Product.Label}}</dd><dt>Code</dt><dd><a href="/unit?batch={{$c.BatchID}}&amp;no={{$c.Serial}}">{{$c.Unit.Name}}</a>: {{$c.Unit.Checks}} checks by {{$c.Unit.Visitors}} visitors{{if $c.Unit.BlockedFor}} {{badge "bad" "Blocked"}}{{end}}</dd>{{if $c.Product.Markets}}<dt>Sold in</dt><dd>{{join $c.Product.Markets ", "}}</dd>{{end}}{{else}}<dt>Code</dt><dd>{{if $c.Typed}}{{$c.Typed}}, not one of ours{{else}}not given{{end}}</dd>{{end}}
+{{if $c.Shop}}<dt>Shop</dt><dd>{{$c.Shop}}</dd>{{end}}{{if $c.City}}<dt>City</dt><dd>{{$c.City}}</dd>{{end}}{{if $c.Country}}<dt>Country</dt><dd>{{$c.Country}}</dd>{{end}}{{if and $c.Contact (can $ "operator")}}<dt>Contact</dt><dd>{{$c.Contact}}</dd>{{end}}
+{{if not $c.Open}}<dt>Closed</dt><dd>{{datetime $c.ClosedAt}} by {{$c.ClosedBy}}</dd><dt>Note</dt><dd class="lines">{{$c.Note}}</dd>{{end}}</dl></section>
+{{if and $c.Open (can $ "operator")}}<section class="card"><h2>Close the case</h2><form method="post" action="/cases/{{$c.ID}}/close">{{csrf $}}<div class="form-grid"><div class="field"><label for="verdict">Result</label><select id="verdict" name="verdict" required><option value="">Choose…</option><option value="counterfeit">Counterfeit</option><option value="harmless">Harmless</option><option value="unclear">Not clear</option></select></div><div class="field"><label for="note">What did you find?</label><input id="note" name="note" required maxlength="1000"></div></div>
+{{if $c.BatchID}}<label class="check"><input type="checkbox" name="block" value="on"> Block this code (only for a counterfeit)</label>{{end}}<div class="actions"><button type="submit">Close case</button></div>
+<p class="hint">Harmless: the visitors of this code are counted from zero again, for example after a demonstration in a shop. Blocking also warns the buyer of the genuine product, because both carry the same code.</p></form></section>{{end}}
+{{if $c.Similar}}<h2>Same code or same shop</h2>{{template "caserows" $c.Similar}}{{end}}
+{{template "history" $c.History}}
+{{end}}

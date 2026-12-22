@@ -1,0 +1,18 @@
+.filters .field{margin:0}
+.field.grow{flex:1;min-width:200px}
+.history{margin:0;padding-left:1.1rem}
+.bad-text{color:var(--bad);font-weight:600}
+.lines{white-space:pre-line}
+.asker{max-width:680px;margin:0 auto 1.25rem}
+.asker h1{margin-top:0}
+.asker input[name=code]{font-size:1.35rem;letter-spacing:.08em;text-transform:uppercase;font-family:ui-monospace,Consolas,monospace}
+.answer{max-width:680px;margin:0 auto 1.25rem;border-top:8px solid var(--line)}
+.answer h1{margin-top:0;font-size:1.6rem}
+.answer.good{border-top-color:var(--good)}
+.answer.warn{border-top-color:var(--warn)}
+.answer.bad{border-top-color:var(--bad)}
+.answer .advice{font-size:1.1rem}
+.compare{border-left:4px solid var(--accent);padding:.25rem 0 .25rem 1rem;margin:1rem 0}
+.tools{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));margin-bottom:1rem}
+.tools .card{margin:0}
+.secret-note{border-left:4px solid var(--warn);padding-left:.75rem}

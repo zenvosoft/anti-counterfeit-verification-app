@@ -1,0 +1,12 @@
+{{define "history"}}
+<section class="card"><h2>History</h2>
+{{if .}}<ul class="history">{{range .}}<li><span class="hint">{{datetime .CreatedAt}}</span> <strong>{{.Actor}}</strong> {{.Action}}{{if .Detail}}: {{.Detail}}{{end}}</li>{{end}}</ul>
+{{else}}<p class="empty">Nothing recorded yet.</p>{{end}}</section>
+{{end}}
+
+{{define "caserows"}}
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Opened</th><th>Kind</th><th>Product</th><th>Code</th><th>What</th><th>Where</th><th>Status</th></tr></thead><tbody>{{range .}}<tr>
+<td><a href="/cases/{{.ID}}">{{.ID}}</a></td><td>{{datetime .CreatedAt}}</td><td>{{.KindText}}</td><td>{{if .BatchID}}{{.Product.Label}}{{else}}Unknown code{{end}}</td><td>{{if .BatchID}}<a href="/unit?batch={{.BatchID}}&amp;no={{.Serial}}">{{.Batch.Number}} no. {{.Serial}}</a>{{else}}{{.Typed}}{{end}}</td>
+<td>{{.Text}}</td><td>{{.Shop}}{{if and .Shop .City}}, {{end}}{{.City}}{{if .Country}} {{.Country}}{{end}}</td><td>{{if .Open}}{{badge "warn" "Open"}}{{else if eq .Verdict "counterfeit"}}{{badge "bad" .VerdictText}}{{else}}{{badge "muted" .VerdictText}}{{end}}</td></tr>
+{{else}}<tr><td colspan="8" class="empty">No cases.</td></tr>{{end}}</tbody></table></div>
+{{end}}

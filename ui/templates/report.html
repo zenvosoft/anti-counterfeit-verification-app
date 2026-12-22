@@ -1,0 +1,6 @@
+{{define "content"}}
+{{if .D.Limited}}<section class="card answer warn" role="alert"><h1>Please wait</h1><p class="advice">{{.D.Limited}}</p></section>{{end}}
+<section class="card asker"><h1>Report a product</h1><p>Keep the product, its packaging and the receipt.</p><form method="post" action="/report">{{csrf $}}{{formerror .D.F}}
+{{input .D.F "code" "Code from the label" "text" "maxlength=100" "autocomplete=off"}}{{input .D.F "shop" "Shop or website where you bought it" "text" "maxlength=200"}}{{input .D.F "city" "City" "text" "maxlength=100"}}{{if .D.Countries}}{{choose .D.F "country" "Country" .D.Countries}}{{end}}{{textarea .D.F "text" "What is wrong with it?" "maxlength=2000"}}{{input .D.F "contact" "Email or phone, if we may ask you something (optional)" "text" "maxlength=200"}}
+<button class="big" type="submit">Send report</button></form>{{if .D.Contact}}<p class="lines">{{.D.Contact}}</p>{{end}}</section>
+{{end}}

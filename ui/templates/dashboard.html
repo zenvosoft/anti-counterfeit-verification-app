@@ -1,0 +1,14 @@
+{{define "content"}}
+<h1>Dashboard</h1>
+{{if .D.Setup}}<section class="card"><h2>Start here</h2><p>1. <a href="/settings">Enter the public address</a> that is printed with the codes. 2. <a href="/products">Add a product</a> with the features a buyer can compare. 3. <a href="/batches">Add a batch</a> and create its codes. 4. Release the batch when the goods leave.</p></section>{{end}}
+<div id="live" data-refresh="60"><div class="stats">
+<div class="stat"><strong>{{.D.Today.Checks}}</strong><span>checks today, {{.D.Week.Checks}} in 7 days</span></div>
+<div class="stat{{if .D.Open}} bad{{end}}"><strong>{{.D.Open}}</strong><span>open cases</span></div>
+<div class="stat{{if .D.Week.Bad}} warn{{end}}"><strong>{{.D.Week.Bad}}</strong><span>buyers warned about a code of ours in 7 days</span></div>
+<div class="stat"><strong>{{.D.Week.Unknown}}</strong><span>unknown codes in 7 days, {{.D.Misses}} of them with a correct check character</span></div>
+<div class="stat"><strong>{{.D.Refused}}</strong><span>attempts turned away since the start</span></div>
+<div class="stat"><strong>{{.D.Codes}}</strong><span>codes registered</span></div></div>
+<h2>Open cases</h2>{{template "caserows" .D.Cases}}</div>
+<div class="grid two"><section class="card"><h2>Checks per day</h2>{{bars .D.Bars}}</section>
+{{if .D.Draft}}<section class="card"><h2>Not released yet</h2><p class="hint">Buyers are warned about these codes until you release the batch.</p><ul>{{range .D.Draft}}<li><a href="/batches/{{.ID}}">{{.Number}}</a> {{.Product.Label}}, {{.Count}} codes</li>{{end}}</ul></section>{{end}}</div>
+{{end}}

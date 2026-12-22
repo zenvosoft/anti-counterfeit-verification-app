@@ -1,0 +1,6 @@
+{{define "content"}}
+<section class="card asker"><h1>{{.App}}</h1><p>{{.Tagline}}</p>
+<form method="post" action="/check">{{csrf $}}<div class="field"><label for="code">Code</label><input id="code" name="code" required maxlength="100" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"></div><button class="big" type="submit">Check</button></form>
+<p class="hint">Capital or small letters and dashes do not matter.</p></section>
+<section class="card asker"><h2>What a check can tell you</h2><p>We know which codes we printed, and how often each of them was checked. A code can be copied together with the label, so a good answer is a good sign and not a proof. <a href="/report">Report a product</a> that looks wrong to you.</p></section>
+{{end}}

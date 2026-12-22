@@ -1,0 +1,8 @@
+{{define "content"}}
+<div class="page-head"><h1>Statistics</h1><div class="actions"><a class="button ghost" href="{{.D.Export}}">Export CSV</a></div></div>
+<form class="filters" method="get" action="/stats">{{input .D.F "from" "From" "date"}}{{input .D.F "to" "To" "date"}}{{choose .D.F "by" "By" .D.By}}<button type="submit">Show</button></form>
+<div class="stats"><div class="stat"><strong>{{.D.Total.Checks}}</strong><span>checks</span></div><div class="stat"><strong>{{.D.Total.First}}</strong><span>first checks</span></div><div class="stat{{if .D.Total.Bad}} warn{{end}}"><strong>{{.D.Total.Bad}}</strong><span>warnings about codes of ours, {{pct .D.Total.BadPct}}</span></div><div class="stat"><strong>{{.D.Total.Unknown}}</strong><span>unknown codes</span></div></div>
+<section class="card"><h2>Checks</h2>{{bars .D.Bars}}</section>
+<div class="table-wrap"><table><thead><tr><th></th><th class="num">Checks</th><th class="num">First</th><th class="num">Repeated</th><th class="num">Warned</th><th class="num">Share</th><th class="num">Unknown</th></tr></thead><tbody>{{range .D.Rows}}<tr><td>{{.Key}}</td><td class="num">{{.Checks}}</td><td class="num">{{.First}}</td><td class="num">{{.Repeat}}</td><td class="num">{{.Bad}}</td><td class="num">{{pct .BadPct}}</td><td class="num">{{.Unknown}}</td></tr>{{else}}<tr><td colspan="7" class="empty">No checks in this period.</td></tr>{{end}}</tbody></table></div>
+<p class="hint">Warned = suspicious, not released, blocked or recalled. Checks older than the storage time are deleted and missing here.</p>
+{{end}}

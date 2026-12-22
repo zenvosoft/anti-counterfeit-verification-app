@@ -1,0 +1,5 @@
+{{define "content"}}
+<section class="card"><h1>Limits and texts</h1><form method="post" action="/settings">{{csrf $}}{{formerror .D.F}}<div class="form-grid">
+{{input .D.F "public_url" "Public address, printed with the codes" "url" "maxlength=200"}}{{input .D.F "limit" "Checks of one visitor in an hour" "number" "required" "min=1"}}{{input .D.F "misses" "Unknown codes of one visitor in an hour" "number" "required" "min=1"}}{{input .D.F "visitors" "Suspicious when more different visitors than" "number" "required" "min=1"}}{{input .D.F "late_days" "Suspicious when a new visitor comes this many days after the first check (0 = off)" "number" "min=0"}}{{input .D.F "keep_days" "Delete checks after days" "number" "required" "min=1"}}{{input .D.F "contact" "Contact, shown to buyers" "text" "maxlength=300"}}</div>
+{{textarea .D.F "privacy" "Privacy text below the form" "maxlength=1000"}}<p class="hint">A low limit of visitors finds copies earlier, and warns more buyers for nothing. Set the address before you create codes: it cannot be changed on a printed label.</p><button type="submit">Save</button></form></section>
+{{end}}
